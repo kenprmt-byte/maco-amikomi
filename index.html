@@ -121,6 +121,7 @@ p+p{margin-top:12px}
 .cd small{font-size:14px;color:var(--ink)}
 .btn{display:block;text-align:center;text-decoration:none;font-weight:900;font-size:16px;padding:16px;border-radius:99px;margin-top:16px;box-shadow:0 6px 14px rgba(0,0,0,.08)}
 .btn.line{background:var(--green);color:#fff}
+.btn.buy{background:var(--pink-d);color:#fff}
 .btn.sub{background:#fff;color:var(--pink-d);border:2px solid var(--pink)}
 .fade{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .fade.in{opacity:1;transform:none}
@@ -237,10 +238,18 @@ footer a{color:var(--sub)}
     <div class="bridge">
       <p>編み込み、むずかしく感じても大丈夫☺️</p>
       <p>1〜3日目の土台があると、もっとラクにできるよ。</p>
-      <p>そんな講座のこと、<strong>12/2（水）から、LINEで少しずつお話し</strong>させてね🌷</p>
     </div>
-    <p style="margin-top:16px">次の募集は、<strong>LINEに登録してくれてる人だけに、先にお知らせ</strong>します。</p>
-    <div class="cd" id="cd"><small>先行案内 12/6（日）</small></div>
+    <div class="bonus1" id="kouza">
+      <b>🎥 もう1本：macoから、講座のおはなし</b>
+      <small>どんな講座なのか、1分ちょっとでお話ししています。</small>
+      <video src="media/kouza.mp4" poster="media/kouza-poster.jpg" controls playsinline preload="none"></video>
+      <small class="cap">▲ 講座のおはなし（1分12秒）</small>
+    </div>
+    <div class="note-free" style="text-align:center">
+      <b style="color:var(--pink-d);font-size:17px">＼ ついに ／<br>第5期生の募集を開始しました！🎉</b><br>
+      30名限定・特典10個つき🎁<br>お申し込みは<strong>12/12（土）23:59まで</strong>です
+    </div>
+    <a class="btn buy" id="buy" href="https://mosh.jp/products/9a1ad2c6-72ad-4441-adf1-9534fc1f9093/plans/e847d80d-53b6-4cbe-b4bf-fe4744a85f45">講座のご案内・お申し込みはこちら</a>
     <p class="share-note"><b>編み込みのゆっくり解説動画</b>を見た感想を、<br>LINEで送ってね☺️<br>送ってくれた感想は、ストーリーズで<br>紹介させてもらうことがあります</p>
     <a class="btn line" href="https://line.me/R/ti/p/@591mhsjo">LINEで感想・質問を送る</a>
     <a class="btn sub" href="#s2">もう一回、動画を見る</a>
@@ -306,11 +315,6 @@ footer a{color:var(--sub)}
   });
   rv.addEventListener('ended',function(){ unlock(true); });
 
-  var now=new Date(), cd=document.getElementById('cd');
-  var start=new Date('2026-12-06T00:00:00+09:00'), end=new Date('2026-12-07T00:00:00+09:00');
-  if(now<start){ cd.innerHTML='<small class="big">12/6（日）に、LINEで先行案内が届きます</small>'; }
-  else if(now<end){ cd.innerHTML='<small class="big">今日（12/6）、LINEで先行案内が届くよ。LINEをチェックしてね</small>'; }
-  else { cd.innerHTML='<small class="big">先行案内はLINEで届いてるよ。LINEをチェックしてね</small>'; }
 })();
 </script>
 <script>
@@ -329,6 +333,8 @@ footer a{color:var(--sub)}
   if(rv){ rv.addEventListener('play',function(){hit('riyuu_play',true)}); rv.addEventListener('timeupdate',function(){ if(rv.duration && rv.currentTime>=rv.duration-1.6) hit('riyuu_end',true); }); }
   var sk=document.getElementById('skip'); if(sk) sk.addEventListener('click',function(){hit('skip',true)});
   window.addEventListener('blur',function(){ setTimeout(function(){ var a=document.activeElement; if(a && a.tagName==='IFRAME') hit('gift_play',true); },50); });
+  var by=document.getElementById('buy'); if(by) by.addEventListener('click',function(){hit('mosh_click')});
+  var kv=document.querySelector('#kouza video'); if(kv) kv.addEventListener('play',function(){hit('kouza_play',true)});
   document.querySelectorAll('a.btn.line').forEach(function(a){ a.addEventListener('click',function(){hit('line_click')}); });
 })();
 </script>
